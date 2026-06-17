@@ -19,9 +19,7 @@ Point to your real CSVs via **one** of:
      search_path: "data/search_data.csv"
    ```
 
-2. **`.env`** (copy from `.env.example`)
-
-3. **CLI flags**:
+2. **CLI flags**:
    ```bash
    python run.py --catalog "D:\path\product_catalog.csv" --search "D:\path\search_data.csv"
    ```
