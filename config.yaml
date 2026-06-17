@@ -1,0 +1,40 @@
+data:
+  catalog_path: "data/product_catalog.csv"
+  search_path: "data/search_data.csv"
+
+model:
+  path: "artifacts/model.joblib"
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  embedding_batch_size: 256
+  min_text_sim: 0.7
+  label_scheme: v2
+  # Positive: substitutability (behavior + catalog), not similarity alone
+  label_pos_min_co_nav: 2
+  label_pos_min_co_nav_share: 0.08
+  label_pos_catalog_text_sim: 0.65
+  label_pos_catalog_pkg: 0.8
+  label_pos_catalog_price: 0.35
+  # Negative: same shelf but wrong specs / no substitute behavior
+  label_neg_low_text_sim: 0.5
+  label_neg_lookalike_text_sim: 0.55
+  label_neg_lookalike_max_pkg: 0.6
+  label_neg_lookalike_max_price: 0.25
+  max_cross_l3_neg_ratio: 2.0
+  max_pairs_per_l3: 100
+  test_size: 0.2
+  random_state: 42
+  cache_dir: "artifacts/cache"
+  force_rebuild: false
+  hard_neg_per_l3: 40
+  hard_neg_lookalike_per_l3: 15
+  hard_neg_max_text_sim: 0.4
+  classifier: logistic
+  dt_max_depth: 8
+  dt_min_samples_leaf: 20
+  rf_n_estimators: 100
+  rf_max_depth: 12
+  xgb_n_estimators: 100
+  xgb_max_depth: 5
+  xgb_learning_rate: 0.1
+  xgb_subsample: 0.8
+  xgb_colsample_bytree: 0.8
