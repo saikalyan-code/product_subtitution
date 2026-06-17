@@ -1,12 +1,27 @@
 # Product Substitute — Assignment
 
-## Files
+## Project layout
 
-| File | Purpose |
+| Path | Purpose |
 |------|---------|
-| `substitute.py` | Load data, train model, evaluate on search split |
+| `substitute/` | Core package (data, features, labels, models, scoring, eval) |
 | `run.py` | Train on your CSVs (splits search data train/test) |
 | `config.yaml` | CSV paths + model settings |
+
+### `substitute/` modules
+
+| Module | Responsibility |
+|--------|----------------|
+| `data/loaders.py` | Load catalog & search CSVs |
+| `data/prep.py` | Co-nav edges, L3 map, product attrs |
+| `data/cache.py` | Feature & pair caching |
+| `features/embeddings.py` | Sentence-transformer encoding |
+| `features/pairs.py` | 12 pair features + confidence |
+| `labels/weak.py` | Weak labels + hard negatives |
+| `models/classifier.py` | Logistic / decision tree / random forest |
+| `models/train.py` | Training loop + metrics |
+| `scoring/score.py` | Score pair + explanation |
+| `eval/evaluate.py` | Test-set evaluation |
 
 ## Setup
 
